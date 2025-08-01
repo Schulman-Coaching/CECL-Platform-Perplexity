@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CECL Platform - Community First Bank</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <h2>CECL Platform</h2>
+            <span class="institution-name">Community First Bank</span>
+        </div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-section="dashboard">Dashboard</button>
+            <button class="nav-tab" data-section="models">CECL Models</button>
+            <button class="nav-tab" data-section="stress-testing">Stress Testing</button>
+            <button class="nav-tab" data-section="benchmarking">Peer Benchmarking</button>
+            <button class="nav-tab" data-section="reports">Reports</button>
+            <button class="nav-tab" data-section="settings">Settings</button>
+        </div>
+    </nav>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <button class="btn btn--secondary btn--sm" onclick="showModal('runModelModal')">Run Model</button>
+                <button class="btn btn--secondary btn--sm" onclick="showModal('uploadDataModal')">Upload Data</button>
+                <button class="btn btn--secondary btn--sm" onclick="generateReport()">Generate Report</button>
+            </div>
+            <div class="sidebar-menu">
+                <h3>Navigation</h3>
+                <ul class="menu-list">
+                    <li><a href="#" onclick="showSection('dashboard')" class="active">Dashboard Overview</a></li>
+                    <li><a href="#" onclick="showSection('models')">Model Templates</a></li>
+                    <li><a href="#" onclick="showSection('stress-testing')">Stress Testing</a></li>
+                    <li><a href="#" onclick="showSection('benchmarking')">Peer Benchmarking</a></li>
+                    <li><a href="#" onclick="showSection('reports')">Reports</a></li>
+                    <li><a href="#" onclick="showSection('settings')">Settings</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="section-header">
+                    <h1>CECL Dashboard</h1>
+                    <div class="alert-summary">
+                        <span class="alert-count error">1 High</span>
+                        <span class="alert-count warning">1 Medium</span>
+                        <span class="alert-count info">1 Low</span>
+                    </div>
+                </div>
+
+                <!-- Key Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Total ACL</h3>
+                            <span class="metric-trend positive">+1.6%</span>
+                        </div>
+                        <div class="metric-value">$18.5M</div>
+                        <div class="metric-subtitle">Allowance for Credit Losses</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Portfolio Balance</h3>
+                            <span class="metric-trend neutral">+0.2%</span>
+                        </div>
+                        <div class="metric-value">$1.85B</div>
+                        <div class="metric-subtitle">Total Loan Portfolio</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Expected Loss Rate</h3>
+                            <span class="metric-trend positive">-0.1%</span>
+                        </div>
+                        <div class="metric-value">1.0%</div>
+                        <div class="metric-subtitle">Weighted Average</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Model Performance</h3>
+                            <span class="metric-trend positive">+2pts</span>
+                        </div>
+                        <div class="metric-value">92</div>
+                        <div class="metric-subtitle">Validation Score</div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <h3>ACL Trend (Last 7 Months)</h3>
+                        <canvas id="aclTrendChart"></canvas>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 300px;">
+                        <h3>Portfolio Segmentation</h3>
+                        <canvas id="portfolioChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity and Alerts -->
+                <div class="activity-row">
+                    <div class="card recent-models">
+                        <div class="card__body">
+                            <h3>Recent Model Runs</h3>
+                            <div class="model-runs-table">
+                                <div class="table-header">
+                                    <span>Date</span>
+                                    <span>Model</span>
+                                    <span>Status</span>
+                                    <span>ACL Result</span>
+                                    <span>Runtime</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card alerts-panel">
+                        <div class="card__body">
+                            <h3>System Alerts</h3>
+                            <div class="alerts-list">
+                                <!-- Alerts will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CECL Models Section -->
+            <section id="models" class="content-section">
+                <div class="section-header">
+                    <h1>CECL Model Templates</h1>
+                    <button class="btn btn--primary" onclick="showModal('customModelModal')">Create Custom Model</button>
+                </div>
+                <div class="models-grid">
+                    <!-- Model templates will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Stress Testing Section -->
+            <section id="stress-testing" class="content-section">
+                <div class="section-header">
+                    <h1>Stress Testing</h1>
+                    <button class="btn btn--primary" onclick="showModal('createScenarioModal')">Create New Scenario</button>
+                </div>
+                <div class="stress-content">
+                    <div class="scenario-cards">
+                        <!-- Stress scenarios will be populated by JavaScript -->
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 400px;">
+                        <h3>Stress Test Results Comparison</h3>
+                        <canvas id="stressTestChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Peer Benchmarking Section -->
+            <section id="benchmarking" class="content-section">
+                <div class="section-header">
+                    <h1>Peer Benchmarking</h1>
+                    <div class="benchmark-controls">
+                        <select class="form-control">
+                            <option>Similar Asset Size ($2-3B)</option>
+                            <option>Regional Banks</option>
+                            <option>Community Banks</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="benchmarking-content">
+                    <div class="benchmark-cards">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Allowance Coverage Ratio</h3>
+                                <div class="benchmark-comparison">
+                                    <div class="benchmark-stats">
+                                        <div class="benchmark-stat">
+                                            <span class="stat-label">Our Institution:</span>
+                                            <span class="stat-value institution-value">1.0%</span>
+                                        </div>
+                                        <div class="benchmark-stat">
+                                            <span class="stat-label">Peer Median:</span>
+                                            <span class="stat-value peer-value">1.2%</span>
+                                        </div>
+                                        <div class="benchmark-stat">
+                                            <span class="stat-label">25th Percentile:</span>
+                                            <span class="stat-value">0.9%</span>
+                                        </div>
+                                        <div class="benchmark-stat">
+                                            <span class="stat-label">75th Percentile:</span>
+                                            <span class="stat-value">1.5%</span>
+                                        </div>
+                                    </div>
+                                    <div class="benchmark-bar">
+                                        <div class="benchmark-marker institution" style="left: 16.7%;">
+                                            <span>Our Bank: 1.0%</span>
+                                        </div>
+                                        <div class="benchmark-marker peer-median" style="left: 33.3%;">
+                                            <span>Peer Median: 1.2%</span>
+                                        </div>
+                                        <div class="benchmark-range" style="left: 0%; width: 100%;">
+                                            <span class="range-label left">0.9%</span>
+                                            <span class="range-label right">1.5%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="position: relative; height: 350px;">
+                        <h3>Loss Rate Benchmarking by Category</h3>
+                        <canvas id="benchmarkChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section">
+                <div class="section-header">
+                    <h1>Regulatory Reports</h1>
+                    <button class="btn btn--primary" onclick="showModal('customReportModal')">Custom Report Builder</button>
+                </div>
+                <div class="reports-grid">
+                    <div class="report-template">
+                        <h3>CECL Disclosure Report</h3>
+                        <p>Comprehensive CECL disclosure for regulatory filing</p>
+                        <button class="btn btn--outline" onclick="generateReport('CECL Disclosure')">Generate Report</button>
+                    </div>
+                    <div class="report-template">
+                        <h3>ACL Roll-forward Report</h3>
+                        <p>Detailed allowance movement analysis</p>
+                        <button class="btn btn--outline" onclick="generateReport('ACL Roll-forward')">Generate Report</button>
+                    </div>
+                    <div class="report-template">
+                        <h3>Credit Quality Report</h3>
+                        <p>Portfolio credit quality metrics and trends</p>
+                        <button class="btn btn--outline" onclick="generateReport('Credit Quality')">Generate Report</button>
+                    </div>
+                    <div class="report-template">
+                        <h3>Vintage Analysis Report</h3>
+                        <p>Cohort performance tracking by origination</p>
+                        <button class="btn btn--outline" onclick="generateReport('Vintage Analysis')">Generate Report</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h1>Platform Settings</h1>
+                </div>
+                <div class="settings-content">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Institution Settings</h3>
+                            <div class="form-group">
+                                <label class="form-label">Institution Name</label>
+                                <input type="text" class="form-control" value="Community First Bank">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Total Assets</label>
+                                <input type="text" class="form-control" value="$2.5B">
+                            </div>
+                            <button class="btn btn--primary" onclick="saveSettings()">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="runModelModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Run CECL Model</h3>
+                <button class="modal-close" onclick="hideModal('runModelModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Select Model Template</label>
+                    <select class="form-control">
+                        <option>PD/LGD Model</option>
+                        <option>Vintage Analysis</option>
+                        <option>Migration Analysis</option>
+                        <option>Static Pool</option>
+                        <option>Discounted Cash Flow</option>
+                        <option>Remaining Life</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Run Date</label>
+                    <input type="date" class="form-control" value="2024-08-01">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" onclick="hideModal('runModelModal')">Cancel</button>
+                <button class="btn btn--primary" onclick="runModel()">Run Model</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="uploadDataModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Data</h3>
+                <button class="modal-close" onclick="hideModal('uploadDataModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Data Type</label>
+                    <select class="form-control">
+                        <option>Loan Portfolio Data</option>
+                        <option>Historical Loss Data</option>
+                        <option>Economic Scenarios</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">File Upload</label>
+                    <input type="file" class="form-control" accept=".csv,.xlsx">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" onclick="hideModal('uploadDataModal')">Cancel</button>
+                <button class="btn btn--primary" onclick="uploadData()">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customModelModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Custom Model</h3>
+                <button class="modal-close" onclick="hideModal('customModelModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Model Name</label>
+                    <input type="text" class="form-control" placeholder="Enter model name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-control" rows="3" placeholder="Describe your custom model"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" onclick="hideModal('customModelModal')">Cancel</button>
+                <button class="btn btn--primary" onclick="createCustomModel()">Create Model</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
